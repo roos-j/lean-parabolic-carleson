@@ -1,0 +1,14 @@
+name = "lean-parabolic-carleson"
+version = "0.1.0"
+defaultTargets = ["ParabolicCarleson"]
+
+[leanOptions]
+relaxedAutoImplicit = false
+
+[[require]]
+name = "lean-spherical"
+git = "https://github.com/roos-j/lean-spherical.git"
+rev = "f0dde64dcef87118c1d1dc9253e039da8f3f0482"
+
+[[lean_lib]]
+name = "ParabolicCarleson"
