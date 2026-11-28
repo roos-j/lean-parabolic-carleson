@@ -18,10 +18,40 @@ classification:
 
 sources:
   - type: original-proof
-    title: Background for the parabolic Carleson theorem
-    id: background.tex
+    title: Boundedness of the parabolic Carleson operator
+    id: ParabolicCarleson/Theorems.lean
     relationship: other
-    note: This note identifies the published open problem and explains the scope of prior results. The proof of the full strong Lp bound is presented in this repository.
+    note: This repository presents the proof of the full strong Lp bound. See background.tex for the published problem and the scope of prior results.
+  - type: paper
+    title: "On the resonant Carleson-Radon transform in all dimensions. The degree one resonant case"
+    authors: [Martin Hsu, Victor Lie]
+    id: "https://arxiv.org/abs/2606.27219v1"
+    relationship: background
+    note: Problem 2, equation (1.16), states the same two-parameter operator. Remark 1.12 conjectures the strong Lp bound for every finite exponent greater than one.
+  - type: paper
+    title: Maximal polynomial modulations of singular Radon transforms
+    authors: [Lars Becker]
+    id: "Journal of Functional Analysis 286(6), 110299 (2024), https://doi.org/10.1016/j.jfa.2023.110299, https://arxiv.org/abs/2210.17263v2"
+    relationship: background
+    note: Open Problem 1 asks for the weak-type bound at exponent two. The paper proves bounds for a mollified version of the operator.
+  - type: paper
+    title: The Hilbert transform along the parabola, the polynomial Carleson theorem and oscillatory singular integrals
+    authors: [João P. G. Ramos]
+    id: "Mathematische Annalen 379, 159-185 (2021), https://doi.org/10.1007/s00208-020-02075-5, https://arxiv.org/abs/1908.01833v1"
+    relationship: background
+    note: Question 1 asks for the strong exponent-two bound for the same operator on Schwartz functions. Theorem 1 treats restrictions of the multiplier to frequency lines.
+  - type: paper
+    title: Bounds for anisotropic Carleson operators
+    authors: [Joris Roos]
+    id: "Journal of Fourier Analysis and Applications 25, 2324-2355 (2019), https://doi.org/10.1007/s00041-018-09657-7, https://arxiv.org/abs/1710.10962v1"
+    relationship: background
+    note: Corollary 2.1 gives a weak-type bound at exponent two for a model monomial-curve multiplier with sufficiently small oscillation exponent.
+  - type: paper
+    title: A polynomial Carleson operator along the paraboloid
+    authors: [Lillian B. Pierce, Po-Lam Yung]
+    id: "Revista Matemática Iberoamericana 35(2), 339-422 (2019), https://doi.org/10.4171/rmi/1057, https://arxiv.org/abs/1505.03882v1"
+    relationship: background
+    note: Section 1.1 poses the broader problem. The proved estimates treat restricted phases on paraboloids with at least two integration variables.
 
 status:
   scope: >-
