@@ -1,6 +1,6 @@
 name = "lean-parabolic-carleson"
 version = "0.1.0"
-defaultTargets = ["ParabolicCarleson"]
+defaultTargets = ["ParabolicCarleson", "Challenge", "Solution"]
 
 [leanOptions]
 relaxedAutoImplicit = false
@@ -12,3 +12,9 @@ rev = "f0dde64dcef87118c1d1dc9253e039da8f3f0482"
 
 [[lean_lib]]
 name = "ParabolicCarleson"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

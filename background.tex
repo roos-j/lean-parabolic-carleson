@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\title{Background for the parabolic Carleson theorem}
+\author{}
+\date{November 27, 2026}
+
+\begin{document}
+\maketitle
+
+\section*{The published question and the Lean statement}
+
+For \(z\in\mathbb R^2\), write \(\gamma(t)=(t,t^2)\) and
+\(e(s)=\exp(2\pi i s)\). The operator in question is
+\[
+  \mathcal C f(z)
+  =\sup_{(a,b)\in\mathbb R^2}
+    \left|\operatorname{p.v.}\int_{\mathbb R}
+    f(z-\gamma(t))e(at+bt^2)\,\frac{dt}{t}\right|.
+\]
+Both coefficients are free at each output point. For each fixed pair,
+the principal value is taken first, by integrating over
+\(\varepsilon<|t|\le R\) and letting \(\varepsilon\downarrow0\) and
+\(R\uparrow\infty\).
+
+Pierce and Yung formulated the polynomial Carleson problem along the
+paraboloid and credit E.\,M. Stein with suggesting it
+\cite[\S1.1 and Acknowledgements]{PY}. Ramos posed the strong \(L^2\)
+bound for the precise planar operator above on Schwartz functions
+as Question~1 \cite[\S1.1, equation~(2)]{Ramos}. Ramos uses
+\(\exp(iNt+iMt^2)\), which gives the same supremum by the change of
+variables \(N=2\pi a\), \(M=2\pi b\). Becker later asked for weak
+type \((2,2)\) for the same full linear modulation in the ambient
+plane \cite[Open Problem~1]{Bmoll}. Indeed, multiplying the input by
+\(e(Ax+By)\) introduces the phase \(e(-At-Bt^2)\) in the integral,
+up to a unit-modulus factor depending on \(z\).
+
+In June 2026, Hsu and Lie stated the full planar problem explicitly
+as Problem~2, equation~(1.16), and conjectured the strong
+\(L^p\) estimate for \(1<p<\infty\) in Remark~1.12 \cite{HL}.
+Their operator \(CR_{\mathrm{II},2}\) is exactly \(\mathcal C\)
+above, with the same two free phase coefficients and the
+principal value inside the supremum.
+
+The Lean theorem \texttt{parabolic\_carleson} states the a priori
+estimate \(\|\mathcal C f\|_{L^p}\le C_p\|f\|_{L^p}\) for Schwartz
+functions and every \(1<p<\infty\). In particular its \(p=2\) case
+answers Ramos's question and implies the weak-type estimate on
+Schwartz inputs by Chebyshev's inequality. The advertised Lean
+declaration is precisely the a priori estimate.
+
+\section*{Scope of the earlier results}
+
+\paragraph{Higher-dimensional paraboloids.}
+Pierce and Yung work with at least two integration variables and
+restrict the phases to exclude linear terms and quadratic terms
+proportional to the defining form \cite{PY}. Anderson, Maldague,
+Pierce and Yung extend this approach to general nondegenerate
+quadratic hypersurfaces in that dimensional range \cite{AMPY}.
+Becker treats degree-one ambient modulations in certain subspaces
+with at least two integration variables \cite{Bpar}.
+Zhu treats classes of homogeneous phases on paraboloids with at
+least two integration variables \cite{Zhu}.
+
+\paragraph{Partial estimates for the plane parabola.}
+Guo, Pierce, Roos and Yung obtain monomial-phase estimates with
+selectors depending on one spatial coordinate \cite{GPRY}.
+Roos proves a weak \((2,2)\) bound for a model monomial-curve
+multiplier with sufficiently small oscillation exponent
+\cite[Corollary~2.1]{Roos}. Ramos obtains uniform estimates for
+restrictions of the parabolic multiplier to frequency lines
+\cite[Theorem~1 and \S4.1]{Ramos}. Becker obtains bounds for a
+mollified kernel with logarithmic dependence on regularity
+\cite{Bmoll}. These results respectively restrict the selectors,
+the multiplier, the frequency support, or the kernel.
+
+\paragraph{Recent planar phase estimates.}
+Beltr\'an, Guo and Hickman treat the cubic phase \(vt^3\) \cite{BGH}.
+Hsu and Lie treat nonresonant triples of monomial degrees
+\cite{HLnon}. Their degree-one resonant theorem allows a supremum
+over truncations and gives the full strong \(L^p\) range for the
+phase \(bt^2\) in the plane \cite[Theorem~1.1]{HL}. Its modulation
+subspace must be orthogonal to a nonzero vector in the horizontal
+directions. For the plane parabola that condition leaves only the
+vertical modulation, giving \(bt^2\). The full ambient modulation
+space \(\mathbb R^2\) used in Ramos's question fails that condition.
+
+The gap in these references is the simultaneous unrestricted
+supremum over \(a\) and \(b\) for the principal-value kernel on the
+plane parabola. Both phase monomials are coordinates of the curve,
+so the two modulation frequencies can cancel both coordinates of
+an input frequency. This is the case addressed by the result
+presented in this repository.
+
+\begin{thebibliography}{99}
+\bibitem{PY} L. B. Pierce and P.-L. Yung, \emph{A polynomial Carleson
+operator along the paraboloid}, Rev. Mat. Iberoam. \textbf{35} (2019),
+339--422. \href{https://arxiv.org/abs/1505.03882}{arXiv:1505.03882}.
+\bibitem{Ramos} J. P. G. Ramos, \emph{The Hilbert transform along the parabola,
+the polynomial Carleson theorem and oscillatory singular integrals},
+Math. Ann. \textbf{379} (2021), 159--185.
+\href{https://arxiv.org/abs/1908.01833}{arXiv:1908.01833}.
+\bibitem{Bmoll} L. Becker, \emph{Maximal polynomial modulations of singular
+Radon transforms}, J. Funct. Anal. \textbf{286} (2024), 110299.
+\href{https://arxiv.org/abs/2210.17263}{arXiv:2210.17263}.
+\bibitem{AMPY} T. C. Anderson, D. Maldague, L. B. Pierce and P.-L. Yung,
+\emph{On polynomial Carleson operators along quadratic hypersurfaces},
+J. Geom. Anal. \textbf{34} (2024), 321.
+\href{https://arxiv.org/abs/2211.15865}{arXiv:2211.15865}.
+\bibitem{Bpar} L. Becker, \emph{A degree one Carleson operator along the
+paraboloid}, \href{https://arxiv.org/abs/2312.01134}{arXiv:2312.01134}.
+\bibitem{Zhu} A. Zhu, \emph{Homogeneous polynomial Carleson operators along
+the paraboloid}, \href{https://arxiv.org/abs/2611.05931}{arXiv:2611.05931}.
+\bibitem{GPRY} S. Guo, L. B. Pierce, J. Roos and P.-L. Yung,
+\emph{Polynomial Carleson operators along monomial curves in the plane},
+J. Geom. Anal. \textbf{27} (2017), 2977--3012.
+\href{https://arxiv.org/abs/1605.05812}{arXiv:1605.05812}.
+\bibitem{Roos} J. Roos, \emph{Bounds for anisotropic Carleson operators},
+J. Fourier Anal. Appl. \textbf{25} (2019), 2324--2355.
+\href{https://arxiv.org/abs/1710.10962}{arXiv:1710.10962}.
+\bibitem{BGH} D. Beltran, S. Guo and J. Hickman, \emph{On a planar
+Pierce--Yung operator}, \href{https://doi.org/10.1215/00127094-2025-0046}{Duke Math. J. (2026)}.
+\bibitem{HLnon} M. Hsu and V. Lie, \emph{On a Carleson--Radon transform
+(the non-resonant setting)}, \href{https://arxiv.org/abs/2411.01660}{arXiv:2411.01660}.
+\bibitem{HL} M. Hsu and V. Lie, \emph{On the resonant Carleson--Radon
+transform in all dimensions: The degree one resonant case},
+\href{https://arxiv.org/abs/2606.27219}{arXiv:2606.27219}.
+\end{thebibliography}
+\end{document}
